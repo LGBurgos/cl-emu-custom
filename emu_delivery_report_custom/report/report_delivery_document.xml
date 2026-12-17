@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Extiende el remito personalizado de hito_emu_custom_reports
+        (que a su vez hereda de l10n_ar_stock.report_delivery_document).
+    -->
+    <template id="emu_report_delivery_document_inherit"
+              inherit_id="hito_emu_custom_reports.hito_report_delivery_document_inherit">
+
+        <!-- Ocultar el campo "Valor declarado" en la impresión del remito -->
+        <xpath expr="//div[@id='informations']/div[2]/t[@t-if='o.declared_value']" position="replace"/>
+
+        <!-- Agregar la leyenda de gestión ambiental debajo de la paginación -->
+        <xpath expr="//t[@t-set='custom_footer'][.//span[@t-field='o.transporte']]" position="inside">
+            <div class="row">
+                <div class="col-12 text-center"
+                     style="width: 100%; margin-top: 2px; font-size: 11px; line-height: 1.2; white-space: nowrap; text-align: center;">
+                    Gestión ambiental: Agradecemos su colaboración en la gestión responsable de los residuos derivados de este despacho, promoviendo la economía circular y el cuidado del medioambiente.
+                </div>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>
