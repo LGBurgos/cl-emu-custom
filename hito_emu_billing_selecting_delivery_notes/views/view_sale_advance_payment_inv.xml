@@ -10,7 +10,7 @@
                 <field name="partner_id" force_save="1" invisible="1" />
                 <field name="select_pickings" nolabel="1"
                     invisible="advance_payment_method != 'facturar_pickings_seleccionados'"
-                    domain="[('partner_id', '=', partner_id), ('state','=', 'done'), ('facturado','!=', 'facturado'),('picking_type_code','=','outgoing'), ('vouchers', '!=', False)]"
+                    domain="[('partner_id', '=', partner_id), ('state','=', 'done'), ('facturado','!=', 'facturado'),('picking_type_code','=','outgoing'), ('vouchers', '!=', False), ('book_id.x_studio_se_incluye_en_la_facturacin', '=', 'Si')]"
                     options="{'no_create': True, 'no_create_edit': True}" />
             </xpath>
 
