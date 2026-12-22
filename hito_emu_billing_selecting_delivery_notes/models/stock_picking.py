@@ -8,7 +8,7 @@ _logger = logging.getLogger(__name__)
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    x_studio_se_incluye_en_la_facturacin = fields.Selection([('Si', 'Si'), ('No', 'No')], string='Se incluye en la facturacion?', default='No',)
+    x_studio_se_incluye_en_la_facturacin_1 = fields.Selection([('Si', 'Si'), ('No', 'No')], string='Se incluye en la facturacion?', default='No',)
     facturado = fields.Selection([('facturado', 'Facturado'), ('no_facturado', 'No Facturado')], default='no_facturado',
                                  store=True, compute="compute_state")
 
